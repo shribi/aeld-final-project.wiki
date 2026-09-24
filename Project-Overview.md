@@ -14,12 +14,16 @@ CP2102 USB-UART module
      |
      v
 Raspberry Pi 4B
+     |
      v
 cp210x (mainline driver) -> /dev/ttyUSB0
+     |
      v
 Userspace relay daemon
+     |
      v
 write() -> /dev/inmp441_pcm  <-- custom char driver (ring buffer, ioctl, blocking read)
+     |
      v
 read() by WAV-writer test tool
 ```

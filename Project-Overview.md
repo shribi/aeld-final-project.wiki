@@ -77,4 +77,4 @@ N/A — individual project.
 
 # Schedule Page
 
-[TBD — link to shared schedule wiki page]
+[[TBD — link to shared schedule wiki page]](https://github.com/shribi/aeld-final-project/wiki/Final-Project-Assignment-Schedule)

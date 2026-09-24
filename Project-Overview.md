@@ -1,5 +1,6 @@
 # Overview
 
+# Goals and Motivation
 Capture audio from an INMP441 I2S MEMS microphone using an ESP32 as a dumb I2S-to-UART bridge, and expose it on a Raspberry Pi 4B as a standard Linux `/dev/inmp441_pcm` character device via a custom kernel driver. Goal: apply the specialization's char-driver skills (ring buffer, blocking I/O, ioctl,
 Buildroot packaging) to a real streaming-sensor pipeline, while deliberately avoiding scope that duplicates existing kernel functionality (USB core, tty).
 

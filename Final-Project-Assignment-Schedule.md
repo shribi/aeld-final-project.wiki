@@ -17,9 +17,9 @@ Please use these status icons for the status column:
 ## Project Backlog
 | Target Milestone | Status             | Owner            | Issue Link       |
 | ---------------- | -------------      | ---------------- | ---------------- |
-| Sprint 1     | :x:  | Shribi              | [[ESP32 firmware: I2S read + raw 16-bit PCM stream over dedicated UART](https://github.com/shribi/aeld-final-project/issues/1)](https://github.com/shribi/aeld-final-project/issues/1) |
+| Sprint 1     | :x:  | Shribi              | [ESP32 firmware: I2S read + raw 16-bit PCM stream over dedicated UART](https://github.com/shribi/aeld-final-project/issues/1) |
 | Sprint 1     | :x:  | Shribi              | [Wire CP2102 module to RPi4, confirm cp210x binds /dev/ttyUSB0](https://github.com/shribi/aeld-final-project/issues/2) |
-| Sprint 1     | :x:  | Shribi              | [Userspace test harness: raw capture from /dev/ttyUSB0, sanity-check sample rate/values]((https://github.com/shribi/aeld-final-project/issues/3) |
+| Sprint 1     | :x:  | Shribi              | [Userspace test harness: raw capture from /dev/ttyUSB0, sanity-check sample rate/values](https://github.com/shribi/aeld-final-project/issues/3) |
 | Sprint 2     | :x:  | Shribi              | [Userspace relay daemon: /dev/ttyUSB0 -> /dev/inmp441_pcm passthrough](https://github.com/shribi/aeld-final-project/issues/4) |
 | Sprint 2     | :x:  | Shribi              | [inmp441_pcm.ko: ring buffer, open/release with single-reader/writer enforcement](https://github.com/shribi/aeld-final-project/issues/5) |
 | Sprint 2     | :x:  | Shribi              | [inmp441_pcm.ko: blocking read/write via wait queue, copy_to/from_user](https://github.com/shribi/aeld-final-project/issues/6) |

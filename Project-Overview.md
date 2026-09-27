@@ -1,6 +1,6 @@
 # Overview
 
-Capture audio from an INMP441 I2S MEMS microphone using an ESP32 as a free-running I2S-to-UART bridge, decoupling mic placement from the host, and expose it on a Raspberry Pi 4B as a standard ALSA capture device via a custom kernel driver — so any existing Linux audio application can use it with zero code changes, the same way a USB mic "just works" today. 
+Capture audio from an INMP441 I2S MEMS microphone using an ESP32 as a free-running I2S-to-UART bridge, decoupling mic placement from the host, and expose it on a Raspberry Pi 4B as a standard ALSA capture device via a custom kernel driver, so any existing Linux audio application can use it with zero code changes, the same way a USB mic "just works" today. 
 
 ```
 INMP441 (I2S mic)
@@ -39,6 +39,12 @@ Buildroot.
 
 Raspberry Pi 4B (4GB) as the Linux host/target. 
 Peripheral hardware: ESP32 dev board (I2S peripheral, free-running bridge), INMP441 I2S MEMS microphone breakout, and a dedicated CH341T USB-UART module.
+
+# Peripheral Circuitry
+
+<img width="938" height="589" alt="image" src="https://github.com/user-attachments/assets/385d77e4-2509-4b56-b5c7-86268a91d5fd" />
+
+The CH341 TTL-UART moudule to be plugged int to Raspberry Pi 4 B.
 
 # Open Source Projects Used
 

@@ -13,19 +13,17 @@ CH341T USB-UART module
      | USB
      v
 Raspberry Pi 4B
+     |
      v
 ch341 (mainline driver) -> /dev/ttyUSB0
+     |
      v
-Userspace relay daemon
-     v
-write() -> /dev/inmp441_pcm ring buffer  <-- custom kernel driver (Sprint 2)
+line discipline receive buffer
                   |
       +-----------+-----------+
       |                       |
-      v                       v
-/dev/inmp441_pcm         ALSA capture PCM device (Sprint 3)
-char device (Sprint 2)  
-read() by WAV-writer     
+      v                       v                          
+read() by WAV-writer      ALSA capture PCM device (Sprint 3) 
 test tool                
 ```
 
@@ -54,7 +52,7 @@ The CH341 TTL-UART moudule to be plugged int to Raspberry Pi 4 B.
 
 # Previously Discussed Content
 
-Directly based on the `aesdchar` assignment: circular ring buffer design, blocking `read()`/`write()` via wait queues, `.open`/`.release` refcounting, and `ioctl` usage are reused patterns from that assignment, applied here to a `/dev/inmp441_pcm` audio ring-buffer device instead of the text-command buffer.
+Directly based on the `aesdchar` assignment: circular ring buffer design, blocking `read()`/`write()` via wait queues, `.open`/`.release` refcounting, and `ioctl` usage are reused patterns from that assignment, applied here to a custom driver implemented with line discipline, which using kfifo ring-buffer which parses the custom formatted audio packets.
 Buildroot external kernel module packaging follows the pattern from the Buildroot assignments.
 
 # New Content

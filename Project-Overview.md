@@ -61,6 +61,24 @@ Already discussed in class but not previously implemented: a streaming producer/
 
 Not yet discussed in class: ESP32 I2S firmware development (Sprint 1), and writing an ALSA `sound/` subsystem PCM capture driver. Baseline transport is a raw, unframed continuous PCM byte stream over tty/USB.
 
+Each packet contains its own packet header which is used for proper management of data in the deframer.
+
+Header of the packet:
+```
+ offset   0       1       2       3       4       5       6       7
+        ┌───────┬───────┬───────┬───────┬───────┬───────┬───────┬───────┐
+ HEADER │  A5   │  5A   │  C3   │  3C   │ seq L │ seq H │ len L │ len H │
+        └───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
+        └────────── magic (4 B) ────────┘└─ seq (u16) ─┘└─ len (u16) ─┘
+                                           8-byte header
+
+ offset   8                                    8+len-1   8+len   9+len
+        ┌─────────────────────────────────────┬─────────┬─────────┐
+ BODY   │ payload: len bytes of 16-bit PCM    │ crc L   │ crc H   │
+        └─────────────────────────────────────┴─────────┴─────────┘
+                                               └─ crc (u16) ─┘
+```
+
 # Shared Material
 
 ESP32 I2S firmware will reuse content from my own prior personal project, [human-detector/Edge](https://github.com/shribi/human-detector/tree/main/Edge),
@@ -70,7 +88,7 @@ as a reference/starting point for I2S read + UART framing logic.
 
 Buildroot repository will be hosted at https://github.com/shribi/aeld-final-project.
 
-`inmp441_pcm` kernel module and the userspace deframer daemon will be hosted in the same application repository at https://github.com/shribi/aeld-final-project, as a Buildroot external package/rootfs overlay.
+kernel module and the userspace deframer daemon will be hosted in the same application repository at https://github.com/shribi/aeld-final-project, as a Buildroot external package/rootfs overlay.
 
 ESP32 firmware (I2S read + framing) is adapted from my personal project [human-detector/Edge](https://github.com/shribi/human-detector/tree/main/Edge)
 (used as reference/starting code — see Shared Material) rather than hosted as a new dedicated repository for this course.
